@@ -1,0 +1,28 @@
+{
+  "domain": "nintendo_parental_controls",
+  "name": "Nintendo Switch Parental Controls Plus",
+  "categories": [
+    "media_entertainment.gaming"
+  ],
+  "codeowners": [
+    "@pantherale0"
+  ],
+  "config_flow": true,
+  "connectivity": [
+    "cloud"
+  ],
+  "documentation": "https://github.com/jcwsanner-netizen/ha-nintendo-parental-controls-plus",
+  "integration_type": "service",
+  "iot_class": "cloud_polling",
+  "issue_tracker": "https://github.com/jcwsanner-netizen/ha-nintendo-parental-controls-plus/issues",
+  "loggers": [
+    "pynintendoauth",
+    "pynintendoparental"
+  ],
+  "quality_scale": "bronze",
+  "requirements": [
+    "pynintendoauth==1.0.3",
+    "pynintendoparental==2.7.2"
+  ],
+  "version": "2026.12.0.1"
+}
