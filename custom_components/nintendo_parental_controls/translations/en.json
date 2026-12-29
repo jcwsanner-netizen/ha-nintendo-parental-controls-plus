@@ -1,0 +1,293 @@
+{
+  "config": {
+    "abort": {
+      "already_configured": "Account is already configured",
+      "no_devices_found": "There are no devices paired with this Nintendo account, go to [Nintendo Support]({more_info_url}) for further assistance."
+    },
+    "error": {
+      "cannot_connect": "Failed to connect",
+      "invalid_auth": "Invalid authentication",
+      "unknown": "Unexpected error"
+    },
+    "step": {
+      "reauth_confirm": {
+        "data": {
+          "api_token": "Access token"
+        },
+        "data_description": {
+          "api_token": "The link copied from the Nintendo website"
+        },
+        "description": "To obtain your access token, select [Nintendo Login]({link}) to sign in to your Nintendo account. Then, for the account you want to link, right-click on the red **Select this person** button and choose **Copy Link Address**."
+      },
+      "user": {
+        "data": {
+          "api_token": "Access token"
+        },
+        "data_description": {
+          "api_token": "The link copied from the Nintendo website"
+        },
+        "description": "To obtain your access token, select [Nintendo Login]({link}) to sign in to your Nintendo account. Then, for the account you want to link, right-click on the red **Select this person** button and choose **Copy Link Address**."
+      }
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "player_playing": {
+        "name": "{nickname} playing",
+        "state_attributes": {
+          "last_increase": {
+            "name": "Last play time increase"
+          }
+        }
+      },
+      "playing": {
+        "name": "Playing",
+        "state_attributes": {
+          "last_increase": {
+            "name": "Last play time increase"
+          }
+        }
+      }
+    },
+    "number": {
+      "today_max_screentime": {
+        "name": "Max screentime today"
+      }
+    },
+    "select": {
+      "timer_mode": {
+        "name": "Restriction mode",
+        "state": {
+          "daily": "Same for all days",
+          "each_day_of_the_week": "Different for each day"
+        }
+      }
+    },
+    "sensor": {
+      "last_sync": {
+        "name": "Last synced"
+      },
+      "player_playing_time": {
+        "name": "{nickname} used screen time"
+      },
+      "playing_time": {
+        "name": "Used screen time"
+      },
+      "time_extended": {
+        "name": "Extended screen time"
+      },
+      "time_remaining": {
+        "name": "Screen time remaining"
+      }
+    },
+    "switch": {
+      "suspend_software": {
+        "name": "Suspend software"
+      }
+    },
+    "time": {
+      "bedtime_alarm": {
+        "name": "Bedtime alarm"
+      },
+      "bedtime_end_time": {
+        "name": "Bedtime end time"
+      }
+    }
+  },
+  "exceptions": {
+    "allow_list_unavailable": {
+      "message": "The allow list of the Nintendo Switch has not been loaded yet. Try again after the next update."
+    },
+    "allow_list_update_failed": {
+      "message": "Updating the allow list failed: {error}"
+    },
+    "application_not_found": {
+      "message": "No application with ID {application_id} was found on the Nintendo Switch. Use the list applications action to find application IDs."
+    },
+    "auth_expired": {
+      "message": "Authentication token expired."
+    },
+    "bedtime_alarm_out_of_range": {
+      "message": "{value} not accepted. Bedtime Alarm must be between {bedtime_alarm_min} and {bedtime_alarm_max}. To disable, set to {bedtime_alarm_disable}."
+    },
+    "bedtime_end_time_out_of_range": {
+      "message": "{value} not accepted. Bedtime End Time must be between {bedtime_end_time_min} and {bedtime_end_time_max}. To disable, set to {bedtime_alarm_disable}."
+    },
+    "bedtime_out_of_range": {
+      "message": "The specified bedtime start or end time is outside of the allowed range. Please ensure bedtime start is between {bedtime_alarm_min} and {bedtime_alarm_max}, or {bedtime_alarm_disable}, and bedtime end is between {bedtime_end_time_min} and {bedtime_end_time_max}."
+    },
+    "cancel_bonus_time_failed": {
+      "message": "Cancelling the bonus time failed: {error}"
+    },
+    "config_entry_not_found": {
+      "message": "Config entry not found."
+    },
+    "extra_playing_time_active": {
+      "message": "Extra playing time is currently active. Please wait until it expires before updating daily restrictions."
+    },
+    "invalid_device": {
+      "message": "The specified device is not a Nintendo device."
+    },
+    "invalid_entity": {
+      "message": "The selected sensor is invalid, make sure you are selecting a Nintendo Parental Controls sensor."
+    },
+    "invalid_pin_length": {
+      "message": "The PIN code must be a 4 to 8-digit number between 0000 and 99999999."
+    },
+    "invalid_player": {
+      "message": "The selected sensor is not a player sensor entity. Make sure you have selected the used screen time sensor for a specific player."
+    },
+    "no_devices_found": {
+      "message": "No Nintendo devices found for this account."
+    },
+    "requires_daily_restrictions": {
+      "message": "Daily restrictions can only be set when restriction mode is set to different for each day."
+    },
+    "update_required": {
+      "message": "The Nintendo Switch parental controls integration requires an update due to changes in Nintendo's API."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "data": {
+          "playing_holdover": "Playing hold-over"
+        },
+        "data_description": {
+          "playing_holdover": "Nintendo does not report what is being played right now, so play is inferred from screen time growing. Consoles upload their screen time every few minutes, so the playing sensors stay on for this long after the last increase."
+        }
+      }
+    }
+  },
+  "selector": {
+    "day_of_week": {
+      "options": {
+        "friday": "Friday",
+        "monday": "Monday",
+        "saturday": "Saturday",
+        "sunday": "Sunday",
+        "thursday": "Thursday",
+        "tuesday": "Tuesday",
+        "wednesday": "Wednesday"
+      }
+    }
+  },
+  "services": {
+    "add_bonus_time": {
+      "description": "Adds bonus screen time for today to the selected Nintendo Switch.",
+      "fields": {
+        "bonus_time": {
+          "description": "The amount of bonus time to add in minutes, from 5 to 60, or -1 for unlimited screen time for the rest of the day.",
+          "name": "Bonus time"
+        },
+        "device_id": {
+          "description": "The ID of the device to add bonus time to.",
+          "name": "Device"
+        }
+      },
+      "name": "Add bonus time"
+    },
+    "cancel_bonus_time": {
+      "description": "Cancels today's bonus screen time on the selected Nintendo Switch.",
+      "fields": {
+        "device_id": {
+          "description": "The ID of the device to cancel bonus time on.",
+          "name": "Device"
+        }
+      },
+      "name": "Cancel bonus time"
+    },
+    "device_usage_report": {
+      "description": "Retrieves today's application usage details for a device.",
+      "fields": {
+        "device_id": {
+          "description": "The ID of the device to get usage details for.",
+          "name": "Device"
+        }
+      },
+      "name": "Get device usage report"
+    },
+    "list_applications": {
+      "description": "Lists the applications on the selected Nintendo Switch with their application IDs and whether each is on the allow list.",
+      "fields": {
+        "device_id": {
+          "description": "The ID of the device to list applications for.",
+          "name": "Device"
+        }
+      },
+      "name": "List applications"
+    },
+    "player_usage_report": {
+      "description": "Retrieves today's application usage details for a specific player.",
+      "fields": {
+        "device_id": {
+          "description": "The ID of the device to get player usage details for.",
+          "name": "Device"
+        },
+        "entity_id": {
+          "description": "The player entity to get usage for.",
+          "name": "Player"
+        }
+      },
+      "name": "Get player usage report"
+    },
+    "set_app_allowed": {
+      "description": "Adds an application to, or removes it from, the allow list of the selected Nintendo Switch. Allowed applications can be played regardless of the console's age rating restriction; play time limits still apply. The allow list applies to everyone on the console.",
+      "fields": {
+        "allowed": {
+          "description": "Whether the application is on the allow list.",
+          "name": "Allowed"
+        },
+        "application_id": {
+          "description": "The Nintendo application ID, as returned by the list applications action.",
+          "name": "Application ID"
+        },
+        "device_id": {
+          "description": "The ID of the device to change the allow list on.",
+          "name": "Device"
+        }
+      },
+      "name": "Update allow list"
+    },
+    "update_daily_restrictions": {
+      "description": "Updates restrictions for a specific day of the week on the selected Nintendo Switch.",
+      "fields": {
+        "bedtime_end": {
+          "description": "The time from which play is allowed. Must be between 05:00 and 09:00.",
+          "name": "Bedtime end"
+        },
+        "bedtime_start": {
+          "description": "The time when bedtime restrictions start. Must be between 16:00 and 23:00, or 00:00.",
+          "name": "Bedtime start"
+        },
+        "day_of_week": {
+          "description": "The day of the week to update restrictions for.",
+          "name": "Day of the week"
+        },
+        "device_id": {
+          "description": "The ID of the device to update daily restrictions for.",
+          "name": "Device"
+        },
+        "max_play_time": {
+          "description": "The maximum playtime allowed in minutes for this day (0 to 360).",
+          "name": "Max playtime"
+        }
+      },
+      "name": "Update daily restrictions"
+    },
+    "update_pin_code": {
+      "description": "Updates the PIN code for the selected Nintendo Switch.",
+      "fields": {
+        "device_id": {
+          "description": "The ID of the device to update the PIN code for.",
+          "name": "Device"
+        },
+        "pin": {
+          "description": "The new PIN code. Enter a 4 to 8-digit PIN between 0000 and 99999999.",
+          "name": "PIN"
+        }
+      },
+      "name": "Update PIN code"
+    }
+  }
+}
