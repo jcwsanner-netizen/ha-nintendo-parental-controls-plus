@@ -1,0 +1,44 @@
+{
+  "entity": {
+    "binary_sensor": {
+      "player_playing": {
+        "default": "mdi:controller-off",
+        "state": {
+          "on": "mdi:controller"
+        }
+      },
+      "playing": {
+        "default": "mdi:controller-off",
+        "state": {
+          "on": "mdi:controller"
+        }
+      }
+    }
+  },
+  "services": {
+    "add_bonus_time": {
+      "service": "mdi:timer-plus-outline"
+    },
+    "cancel_bonus_time": {
+      "service": "mdi:timer-cancel-outline"
+    },
+    "device_usage_report": {
+      "service": "mdi:chart-box-outline"
+    },
+    "list_applications": {
+      "service": "mdi:format-list-bulleted"
+    },
+    "player_usage_report": {
+      "service": "mdi:account-clock-outline"
+    },
+    "set_app_allowed": {
+      "service": "mdi:playlist-check"
+    },
+    "update_daily_restrictions": {
+      "service": "mdi:calendar-clock-outline"
+    },
+    "update_pin_code": {
+      "service": "mdi:lock-open-outline"
+    }
+  }
+}
